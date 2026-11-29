@@ -502,8 +502,10 @@ type Implicit = Option&lt;[u8; 32]&gt;;
 <h3 id="compatibility"><a class="header" href="#compatibility">Compatibility</a></h3>
 <p>Format 1, mode 1 on extension version 0, and every existing signer keep working. The rollout is:</p>
 <ol>
-<li>Implementation in <code>merkleized-metadata</code>, <code>substrate-wasm-builder</code> and <code>frame-metadata-hash-extension</code>, and the <code>implicit</code> change in sp-runtime (<a href="https://github.com/paritytech/polkadot-sdk/pull/13822">sdk#13822</a>). That change breaks custom <code>implicit</code> overrides at compile time.</li>
-<li>Fellowship runtimes upgrade. The new runtimes build both hashes and reject mode 1 on extension version 1 and above. Wallet developers need notice of the mode 1 rejection before the upgrade.</li>
+<li>The <code>implicit</code> change in sp-runtime (<a href="https://github.com/paritytech/polkadot-sdk/pull/13822">sdk#13822</a>), with which runtimes reject mode 1 on extension version 1 and above. It breaks custom <code>implicit</code> overrides at compile time.</li>
+<li>Fellowship runtimes upgrade to an SDK with this change.</li>
+<li>Implementation in <code>merkleized-metadata</code>, <code>substrate-wasm-builder</code> and <code>frame-metadata-hash-extension</code>, and the identifier check in the sp-runtime metadata builder (<a href="https://github.com/paritytech/polkadot-sdk/blob/006389c761e9ce8433dd99ea2cb3536fd5047598/substrate/primitives/runtime/src/traits/vers_tx_ext/mod.rs#L125-L151">sp-runtime</a>).</li>
+<li>Fellowship runtimes upgrade again and build both hashes.</li>
 <li>Online libraries and signers adopt format 2 at their own pace.</li>
 </ol>
 <p>Chains outside the Fellowship need matching versions of <code>substrate-wasm-builder</code> and <code>frame-metadata-hash-extension</code> and need to serve metadata V16. Chains with a single pipeline gain only the fix for problem 2, and many may stay on format 1.</p>
